@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Premium Dashboard</title>
+    <!-- Modern Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="app-layout fade-in">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-bank"></i>
+                <h2>Nexus</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="ph ph-squares-four"></i> <span>Dashboard</span></a>
+                <a href="#" class="nav-item"><i class="ph ph-wallet"></i> <span>My Wallets</span></a>
+                <a href="#" class="nav-item"><i class="ph ph-arrows-left-right"></i> <span>Transactions</span></a>
+                <a href="#" class="nav-item"><i class="ph ph-chart-line-up"></i> <span>Analytics</span></a>
+                <a href="#" class="nav-item"><i class="ph ph-credit-card"></i> <span>Cards</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item"><i class="ph ph-gear"></i> <span>Settings</span></a>
+                <a href="#" class="nav-item logout"><i class="ph ph-sign-out"></i> <span>Log Out</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search transactions...">
+                </div>
+                <div class="topbar-right">
+                    <button class="icon-btn"><i class="ph ph-bell"></i><span class="badge"></span></button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=3b82f6&color=fff&bold=true" alt="User" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name">John Doe</span>
+                            <span class="user-role">Premium Member</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Alerts Overlay -->
+            <div id="alertBox" class="alert">
+                <i id="alertIcon" class="ph"></i>
+                <span id="alertMessage"></span>
+            </div>
+
+            <div class="dashboard-grid">
+                
+                <div class="overview-section">
+                    <!-- Welcome Card -->
+                    <div class="welcome-card glass-panel">
+                        <div>
+                            <h1 class="greeting">Good evening, John!</h1>
+                            <p class="subtitle">Here is your financial overview.</p>
+                        </div>
+                        <button class="btn btn-outline"><i class="ph ph-download-simple"></i> Download Report</button>
+                    </div>
+
+                    <!-- Statistics Summary -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon income"><i class="ph ph-arrow-down-left"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Income</span>
+                                <h3 class="stat-value">$8,450.00</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon expense"><i class="ph ph-arrow-up-right"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Expense</span>
+                                <h3 class="stat-value">$2,824.00</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon saving"><i class="ph ph-piggy-bank"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Savings</span>
+                                <h3 class="stat-value">$42,500.00</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Chart -->
+                    <div class="chart-container glass-panel">
+                        <div class="panel-header">
+                            <h3>Analytics Overview</h3>
+                            <select class="custom-select">
+                                <option>This Week</option>
+                            </select>
+                        </div>
+                        <div class="mock-chart">
+                            <div class="bar-group"><div class="bar" style="height: 40%"></div><span>Mon</span></div>
+                            <div class="bar-group"><div class="bar" style="height: 70%"></div><span>Tue</span></div>
+                            <div class="bar-group"><div class="bar" style="height: 50%"></div><span>Wed</span></div>
+                            <div class="bar-group"><div class="bar active" style="height: 90%"></div><span>Thu</span></div>
+                            <div class="bar-group"><div class="bar" style="height: 65%"></div><span>Fri</span></div>
+                            <div class="bar-group"><div class="bar" style="height: 85%"></div><span>Sat</span></div>
+                            <div class="bar-group"><div class="bar" style="height: 30%"></div><span>Sun</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-sidebar">
+                    
+                    <!-- Virtual Debit Card -->
+                    <div class="virtual-card">
+                        <div class="card-top">
+                            <i class="ph-fill ph-sim-card chip"></i>
+                            <i class="ph ph-waves contactless"></i>
+                        </div>
+                        <div class="card-middle">
+                            <div class="balance-label">Available Balance</div>
+                            <div class="amount">$<span id="currentBalance">24,500.00</span></div>
+                        </div>
+                        <div class="card-bottom">
+                            <div class="card-holder">JOHN DOE</div>
+                            <div class="card-brand">NEXUS</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Transfer Panel -->
+                    <div class="quick-transfer glass-panel">
+                        <h3>Quick Action</h3>
+                        <p class="panel-desc">Move funds instantly.</p>
+                        
+                        <div class="form-group mt-15">
+                            <div class="input-wrapper">
+                                <i class="ph ph-currency-dollar"></i>
+                                <input type="number" id="amountInput" placeholder="Enter amount..." min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="btn-grid">
+                            <button class="btn btn-deposit" onclick="deposit()">
+                                <i class="ph ph-plus-circle"></i> Deposit
+                            </button>
+                            <button class="btn btn-withdraw" onclick="withdraw()">
+                                <i class="ph ph-minus-circle"></i> Withdraw
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions List -->
+                    <div class="recent-transactions glass-panel">
+                        <div class="panel-header">
+                            <h3>Recent Activity</h3>
+                            <a href="#" class="view-all" onclick="checkBalance()">Check Exact</a>
+                        </div>
+                        <ul class="transaction-list" id="transactionList">
+                            <li class="transaction-item">
+                                <div class="t-icon withdrawal"><i class="ph ph-shopping-cart"></i></div>
+                                <div class="t-info">
+                                    <div class="t-title">Apple Store</div>
+                                    <div class="t-date">Today, 14:20</div>
+                                </div>
+                                <div class="t-amount withdrawal">-$1,299.00</div>
+                            </li>
+                            <li class="transaction-item">
+                                <div class="t-icon deposit"><i class="ph ph-briefcase"></i></div>
+                                <div class="t-info">
+                                    <div class="t-title">Salary Deposit</div>
+                                    <div class="t-date">Yesterday, 09:00</div>
+                                </div>
+                                <div class="t-amount deposit">+$4,500.00</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
